@@ -1,0 +1,43 @@
+name: Build Poxy Legacy
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Download Android native libraries
+        run: |
+          mkdir -p natives
+          curl -fL "https://raw.githubusercontent.com/Jokypond/Poxy/main/natives/lwjgl-zstd-3.3.6-snapshot-natives-linux-android.jar" -o "natives/lwjgl-zstd-3.3.6-snapshot-natives-linux-android.jar"
+          curl -fL "https://raw.githubusercontent.com/Jokypond/Poxy/main/natives/lwjgl-lmdb-3.3.6-snapshot-natives-linux-android.jar" -o "natives/lwjgl-lmdb-3.3.6-snapshot-natives-linux-android.jar"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+
+      - name: Build mod
+        run: gradle build --no-daemon
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Poxy-Legacy-1.20.1
+          path: build/libs/poxy-legacy-*.jar
+          if-no-files-found: error
