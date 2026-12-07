@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "poxy",
+  "version": "${version}",
+  "name": "Poxy Legacy",
+  "description": "Android compatibility layer for Voxy 1.20.1.",
+  "authors": ["Jokypond", "Poxy-Legacy contributors"],
+  "contact": {
+    "sources": "https://github.com/Umhenzo/Poxy-legacy"
+  },
+  "license": "GPL-3.0-only",
+  "environment": "client",
+  "entrypoints": {
+    "main": ["io.github.jokypond.Poxy"]
+  },
+  "mixins": [
+    {
+      "config": "poxy.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.20.1",
+    "java": ">=21",
+    "voxy": "*"
+  }
+}
