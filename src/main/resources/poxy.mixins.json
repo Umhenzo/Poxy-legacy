@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "io.github.jokypond.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "io.github.jokypond.PoxyMixinPlugin",
+  "mixins": [
+    "StorageConfigUtilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
