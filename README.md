@@ -26,3 +26,6 @@ GitHub Actions downloads the Android native bundles and runs Gradle. Open the **
 This is an experimental compatibility port. It does not guarantee that Voxy works on every Android device, and it does not promise higher FPS or lower memory use. The upstream Poxy native bundles are version 3.3.6-SNAPSHOT; compatibility with the LWJGL version used by the selected Voxy build must still be tested on-device.
 
 Poxy is licensed under GPL-3.0. Voxy is a separate dependency and is not included or redistributed here.
+
+
+CI build workflow is triggered by pushes to `main` or manually from GitHub Actions.
